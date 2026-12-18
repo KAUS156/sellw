@@ -1,0 +1,1231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>HPS | Admin Control Centre</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  font-family: Inter, ui-sans-serif, system-ui;
+}
+.hide { display:none !important; }
+.field {
+  width:100%;
+  border:1px solid #dbe2ea;
+  border-radius:12px;
+  padding:11px 13px;
+  outline:none;
+}
+.field:focus {
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px #2563eb18;
+}
+.btn {
+  border-radius:11px;
+  padding:10px 15px;
+  font-weight:650;
+}
+.navbtn.active {
+  background:#eaf1ff;
+  color:#1d4ed8;
+  font-weight:700;
+}
+</style>
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-800">
+
+<!-- LOGIN -->
+<div id="loginView"
+ class="min-h-screen grid place-items-center p-5 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-900">
+
+  <div class="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
+
+    <div class="h-14 w-14 rounded-2xl bg-blue-700 text-white grid place-items-center text-2xl font-black">
+      H
+    </div>
+
+    <p class="mt-6 text-xs font-bold tracking-widest text-blue-700">
+      HIMALAYAN PUBLIC SCHOOL
+    </p>
+
+    <h1 class="mt-2 text-3xl font-black">Admin Sign In</h1>
+
+    <p class="mt-2 text-slate-500">
+      Secure access for authorised school administrators.
+    </p>
+
+    <form id="loginForm" class="mt-7 space-y-3">
+
+      <input id="email" class="field"
+        type="email"
+        autocomplete="username"
+        placeholder="Admin email"
+        required>
+
+      <input id="password" class="field"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Password"
+        required>
+
+      <button class="btn w-full bg-blue-700 text-white py-3">
+        Sign in securely
+      </button>
+
+    </form>
+
+    <p id="loginMsg" class="mt-4 text-sm text-rose-600" role="status"></p>
+
+    <a href="index.html" class="mt-6 inline-block text-sm text-blue-700">
+      ← Back to website
+    </a>
+
+  </div>
+</div>
+
+
+<!-- ADMIN APP -->
+<div id="appView" class="hide min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col bg-slate-950 text-white lg:flex">
+
+    <div class="border-b border-white/10 p-6">
+      <div class="flex items-center gap-3">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-blue-600 text-xl font-black">
+          H
+        </div>
+
+        <div>
+          <b>HPS CONTROL</b>
+          <p class="text-xs text-slate-400">Website Administration</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 space-y-2 p-4">
+
+      <button class="navbtn active w-full rounded-xl px-4 py-3 text-left"
+        data-tab="overview">▦ Overview</button>
+
+      <button class="navbtn w-full rounded-xl px-4 py-3 text-left"
+        data-tab="content">▤ Page Content</button>
+
+      <button class="navbtn w-full rounded-xl px-4 py-3 text-left"
+        data-tab="admissions">♧ Admission Enquiries</button>
+
+      <button class="navbtn w-full rounded-xl px-4 py-3 text-left"
+        data-tab="seo">⌕ SEO Manager</button>
+
+      <button class="navbtn w-full rounded-xl px-4 py-3 text-left"
+        data-tab="settings">⚙ Settings & Help</button>
+
+    </nav>
+
+    <div class="border-t border-white/10 p-4">
+
+      <a href="index.html" target="_blank"
+        class="block rounded-xl px-4 py-3 text-sm text-blue-200">
+        ↗ View Live Website
+      </a>
+
+      <button id="logout"
+        class="mt-2 w-full rounded-xl bg-white/10 px-4 py-3 text-left text-sm">
+        Sign Out
+      </button>
+
+    </div>
+  </aside>
+
+
+  <!-- MAIN -->
+  <main class="lg:ml-64">
+
+    <header class="sticky top-0 z-10 flex items-center justify-between border-b bg-white/90 px-5 py-4 backdrop-blur md:px-8">
+
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-blue-700">
+          School Management
+        </p>
+        <h1 id="pageHeading" class="text-xl font-black md:text-2xl">
+          Overview
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span id="adminEmail" class="hidden text-sm text-slate-500 sm:block"></span>
+
+        <button id="logout2" class="btn bg-slate-900 text-white lg:hidden">
+          Logout
+        </button>
+      </div>
+
+    </header>
+
+
+    <div class="p-5 md:p-8">
+
+      <!-- OVERVIEW -->
+      <section id="tab-overview" class="tab space-y-6">
+
+        <div class="rounded-3xl bg-gradient-to-r from-blue-800 to-indigo-700 p-7 text-white">
+
+          <p class="text-sm text-blue-100">WELCOME TO YOUR CONTROL CENTRE</p>
+
+          <h2 class="mt-2 text-3xl font-black">
+            Manage Your School Website
+          </h2>
+
+          <p class="mt-2 max-w-2xl text-blue-100">
+            Update website content, publish announcements, review admission enquiries and manage SEO settings.
+          </p>
+
+        </div>
+
+
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+          <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">All Content Blocks</p>
+            <b id="statTotal" class="mt-2 block text-3xl">0</b>
+          </div>
+
+          <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Published Blocks</p>
+            <b id="statPublished" class="mt-2 block text-3xl text-emerald-600">0</b>
+          </div>
+
+          <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Draft Blocks</p>
+            <b id="statDraft" class="mt-2 block text-3xl text-amber-600">0</b>
+          </div>
+
+          <div class="rounded-2xl bg-white p-5 shadow-sm">
+            <p class="text-sm text-slate-500">Admission Enquiries</p>
+            <b id="statAdmissions" class="mt-2 block text-3xl text-blue-700">—</b>
+          </div>
+
+        </div>
+
+
+        <div class="grid gap-5 xl:grid-cols-2">
+
+          <div class="rounded-2xl bg-white p-6 shadow-sm">
+
+            <h3 class="font-bold">Quick Actions</h3>
+
+            <div class="mt-4 flex flex-wrap gap-3">
+
+              <button class="btn bg-blue-700 text-white" data-goto="content">
+                + Add Website Content
+              </button>
+
+              <button class="btn bg-slate-100" data-goto="admissions">
+                View Enquiries
+              </button>
+
+              <button class="btn bg-slate-100" data-goto="seo">
+                Improve SEO
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="rounded-2xl bg-white p-6 shadow-sm">
+
+            <h3 class="font-bold">Publishing Checklist</h3>
+
+            <ul class="mt-3 list-inside list-disc space-y-2 text-sm text-slate-600">
+              <li>Use accurate school information.</li>
+              <li>Add descriptive image alt text.</li>
+              <li>Preview content before publishing.</li>
+              <li>Never publish student personal information.</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- CONTENT MANAGEMENT -->
+      <section id="tab-content" class="tab hide">
+
+        <div class="grid gap-6 xl:grid-cols-[390px,1fr]">
+
+          <form id="contentForm"
+            class="h-fit space-y-3 rounded-2xl bg-white p-6 shadow-sm">
+
+            <div class="flex items-center justify-between">
+              <h2 id="contentFormTitle" class="text-lg font-black">
+                Create Content Block
+              </h2>
+
+              <button type="button" id="clearContent" class="text-sm text-blue-700">
+                Clear
+              </button>
+            </div>
+
+            <input id="contentId" type="hidden">
+
+            <label class="block text-sm font-semibold">Website Page</label>
+
+            <select id="cPage" class="field">
+              <option value="home">Home</option>
+              <option value="about">About</option>
+              <option value="facilities">Facilities</option>
+              <option value="admission">Admissions</option>
+              <option value="gallery">Gallery</option>
+              <option value="teachers">Faculty</option>
+              <option value="notices">Notices</option>
+              <option value="contact">Contact</option>
+            </select>
+
+            <input id="cTitle" class="field"
+              maxlength="120"
+              placeholder="Section Title"
+              required>
+
+            <textarea id="cBody" class="field"
+              rows="6"
+              maxlength="5000"
+              placeholder="Write clear, factual content"
+              required></textarea>
+
+            <input id="cImage" class="field"
+              type="url"
+              placeholder="Image URL (optional)">
+
+            <input id="cAlt" class="field"
+              maxlength="180"
+              placeholder="Image Alt Text">
+
+            <div class="grid grid-cols-2 gap-3">
+
+              <input id="cOrder" class="field"
+                type="number"
+                value="10"
+                placeholder="Sort Order">
+
+              <label class="flex items-center gap-2 text-sm">
+                <input id="cPublished" type="checkbox" checked>
+                Publish Now
+              </label>
+
+            </div>
+
+            <button class="btn w-full bg-blue-700 text-white">
+              Save Content
+            </button>
+
+            <p id="contentMsg" class="text-sm" role="status"></p>
+
+          </form>
+
+
+          <div class="rounded-2xl bg-white p-6 shadow-sm">
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+
+              <h2 class="text-lg font-black">Website Content Library</h2>
+
+              <select id="contentFilter" class="field max-w-48">
+                <option value="all">All Pages</option>
+                <option value="home">Home</option>
+                <option value="about">About</option>
+                <option value="facilities">Facilities</option>
+                <option value="admission">Admissions</option>
+                <option value="gallery">Gallery</option>
+                <option value="teachers">Faculty</option>
+                <option value="notices">Notices</option>
+                <option value="contact">Contact</option>
+              </select>
+
+            </div>
+
+            <div id="contentList" class="mt-5 space-y-3">
+              <p class="text-slate-500">Loading content...</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ADMISSIONS -->
+      <section id="tab-admissions" class="tab hide">
+
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+
+            <div>
+              <h2 class="text-xl font-black">Admission Enquiries</h2>
+              <p class="text-sm text-slate-500">
+                Private records visible only to authorised admins.
+              </p>
+            </div>
+
+            <button id="refreshAdmissions" class="btn bg-slate-100">
+              Refresh
+            </button>
+
+          </div>
+
+
+          <div class="mt-5 overflow-x-auto">
+
+            <table class="w-full min-w-[700px] text-left text-sm">
+
+              <thead class="bg-slate-50 text-slate-500">
+                <tr>
+                  <th class="p-3">Applicant / Parent</th>
+                  <th class="p-3">Class</th>
+                  <th class="p-3">Phone</th>
+                  <th class="p-3">Submitted</th>
+                  <th class="p-3">Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="admissionRows">
+                <tr>
+                  <td colspan="5" class="p-4 text-slate-500">
+                    Open this tab to load enquiries.
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p id="admissionMsg" class="mt-3 text-sm text-slate-500"></p>
+
+        </div>
+
+      </section>
+
+
+      <!-- SEO -->
+      <section id="tab-seo" class="tab hide space-y-5">
+
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+
+          <h2 class="text-xl font-black">SEO Manager</h2>
+
+          <p class="mt-2 text-sm text-slate-600">
+            These settings are stored in Firestore. Your public HTML pages must read these settings for them to affect their metadata.
+          </p>
+
+
+          <div class="mt-5 grid gap-4 md:grid-cols-2">
+
+            <label class="text-sm font-semibold">
+              Homepage SEO Title
+
+              <input id="seoTitle" class="field mt-2"
+                maxlength="60"
+                value="Himalayan Public School Chakia | School Admissions">
+            </label>
+
+
+            <label class="text-sm font-semibold">
+              Canonical Website URL
+
+              <input id="seoUrl" class="field mt-2"
+                type="url"
+                value="https://himalayan-public-school-chakia.netlify.app/">
+            </label>
+
+
+            <label class="text-sm font-semibold md:col-span-2">
+              Meta Description
+
+              <textarea id="seoDescription" class="field mt-2"
+                rows="3"
+                maxlength="160">Explore Himalayan Public School in Chakia, East Champaran, Bihar. Learn about academics, facilities, school life and admission enquiries.</textarea>
+            </label>
+
+
+            <label class="text-sm font-semibold md:col-span-2">
+              Target Search Phrases
+
+              <input id="seoKeywords" class="field mt-2"
+                value="CBSE school in Chakia, school in Chakia, English medium school Chakia, school admissions Chakia">
+            </label>
+
+          </div>
+
+
+          <button id="saveSeo" class="btn mt-4 bg-blue-700 text-white">
+            Save SEO Settings
+          </button>
+
+          <p id="seoMsg" class="mt-3 text-sm" role="status"></p>
+
+        </div>
+
+
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+
+          <h3 class="font-bold">Recommended SEO Actions</h3>
+
+          <ol class="mt-3 list-inside list-decimal space-y-2 text-sm text-slate-600">
+            <li>Verify the school's exact CBSE affiliation status before publishing it.</li>
+            <li>Add the real postal address, phone and school email.</li>
+            <li>Create unique title and meta description for every public page.</li>
+            <li>Use original campus and classroom photos.</li>
+            <li>Connect Google Search Console and submit sitemap.xml.</li>
+            <li>Keep admission dates, fees and transport details current.</li>
+          </ol>
+
+        </div>
+
+      </section>
+
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab hide space-y-5">
+
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+
+          <h2 class="text-xl font-black">Admin Account & Security</h2>
+
+          <p class="mt-2 text-sm text-slate-600">
+            This panel requires Firebase Authentication and the custom claim
+            <code>admin: true</code>.
+          </p>
+
+          <div class="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+            Never upload service-account JSON files or private credentials to your website or public GitHub repository.
+          </div>
+
+          <h3 class="mt-6 font-bold">Firebase Setup</h3>
+
+          <ol class="mt-2 list-inside list-decimal space-y-2 text-sm text-slate-600">
+            <li>Set the HPS Firebase web configuration in firebase-config.js.</li>
+            <li>Enable Email/Password sign-in.</li>
+            <li>Create your admin account.</li>
+            <li>Set the user's custom claim to admin: true using Firebase Admin SDK.</li>
+            <li>Publish the included Firestore security rules.</li>
+            <li>Sign out and sign in again after setting the claim.</li>
+          </ol>
+
+          <a href="README-ADMIN-SETUP.md"
+            class="mt-5 inline-block text-blue-700 underline">
+            Read Full Setup Instructions
+          </a>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</div>
+
+
+<!-- FIREBASE -->
+<script type="module">
+
+/* IMPORTANT:
+   firebaseConfig is imported ONLY ONCE.
+*/
+
+import { firebaseConfig } from "./firebase-config.js";
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  doc,
+  updateDoc,
+  deleteDoc,
+  onSnapshot,
+  serverTimestamp,
+  getDocs,
+  query,
+  orderBy,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+
+/* INITIALIZE FIREBASE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let sections = [];
+let unsub = null;
+
+
+/* HTML ESCAPE */
+
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[char]));
+
+
+/* LOGIN */
+
+$("loginForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  $("loginMsg").textContent = "Signing in...";
+
+  try {
+
+    await signInWithEmailAndPassword(
+      auth,
+      $("email").value.trim(),
+      $("password").value
+    );
+
+    $("loginMsg").textContent = "";
+
+  } catch (error) {
+
+    $("loginMsg").textContent = error.message;
+
+  }
+
+});
+
+
+/* LOGOUT */
+
+async function logout() {
+
+  try {
+    await signOut(auth);
+  } catch (error) {
+    alert(error.message);
+  }
+
+}
+
+$("logout").onclick = logout;
+$("logout2").onclick = logout;
+
+
+/* AUTHENTICATION AND ADMIN VERIFICATION */
+
+onAuthStateChanged(auth, async user => {
+
+  if (unsub) {
+    unsub();
+    unsub = null;
+  }
+
+  if (!user) {
+
+    $("loginView").classList.remove("hide");
+    $("appView").classList.add("hide");
+
+    return;
+
+  }
+
+  try {
+
+    const token = await user.getIdTokenResult(true);
+
+    if (token.claims.admin !== true) {
+
+      await signOut(auth);
+
+      $("loginMsg").textContent =
+        "Access denied: this account does not have the HPS admin role.";
+
+      return;
+
+    }
+
+    $("loginView").classList.add("hide");
+    $("appView").classList.remove("hide");
+
+    $("adminEmail").textContent = user.email || "Administrator";
+
+    startContentListener();
+
+    loadSeo().catch(error => {
+      console.error("SEO loading error:", error);
+      $("seoMsg").textContent =
+        "SEO settings could not load. Check Firestore Rules for siteSettings. Details: " + error.message;
+      $("seoMsg").className = "mt-3 text-sm text-rose-600";
+    });
+
+  } catch (error) {
+
+    await signOut(auth);
+
+    $("loginMsg").textContent =
+      "Could not verify administrator access: " + error.message;
+
+  }
+
+});
+
+
+/* CONTENT LISTENER */
+
+function startContentListener() {
+
+  $("contentList").textContent = "Loading content...";
+
+  unsub = onSnapshot(
+    collection(db, "siteSections"),
+
+    snapshot => {
+
+      sections = snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
+      }));
+
+      renderSections();
+      updateStats();
+
+    },
+
+    error => {
+
+      $("contentList").textContent =
+        "Could not load content: " + error.message;
+
+    }
+
+  );
+
+}
+
+
+/* DASHBOARD STATS */
+
+function updateStats() {
+
+  $("statTotal").textContent = sections.length;
+
+  $("statPublished").textContent =
+    sections.filter(item => item.published === true).length;
+
+  $("statDraft").textContent =
+    sections.filter(item => item.published !== true).length;
+
+}
+
+
+/* TAB NAVIGATION */
+
+function showTab(name) {
+
+  document.querySelectorAll(".tab").forEach(section => {
+    section.classList.add("hide");
+  });
+
+  const selected = $("tab-" + name);
+
+  if (!selected) return;
+
+  selected.classList.remove("hide");
+
+  document.querySelectorAll(".navbtn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.tab === name
+    );
+  });
+
+  $("pageHeading").textContent = ({
+    overview: "Overview",
+    content: "Page Content",
+    admissions: "Admission Enquiries",
+    seo: "SEO Manager",
+    settings: "Settings & Help"
+  })[name];
+
+  if (name === "admissions") {
+    loadAdmissions();
+  }
+
+}
+
+document.querySelectorAll(".navbtn").forEach(button => {
+  button.onclick = () => showTab(button.dataset.tab);
+});
+
+document.querySelectorAll("[data-goto]").forEach(button => {
+  button.onclick = () => showTab(button.dataset.goto);
+});
+
+
+/* RENDER CONTENT */
+
+function renderSections() {
+
+  const filter = $("contentFilter").value;
+
+  const list = sections
+    .filter(item => filter === "all" || item.page === filter)
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+  $("contentList").innerHTML = list.map(item => `
+
+    <article class="rounded-xl border border-slate-200 p-4">
+
+      <div class="flex flex-wrap items-start justify-between gap-3">
+
+        <div class="min-w-0">
+
+          <div class="mb-2 flex gap-2 text-xs">
+
+            <span class="rounded-full bg-slate-100 px-2 py-1">
+              ${esc(item.page)}
+            </span>
+
+            <span class="rounded-full px-2 py-1 ${
+              item.published
+                ? "bg-emerald-50 text-emerald-700"
+                : "bg-amber-50 text-amber-700"
+            }">
+              ${item.published ? "Published" : "Draft"}
+            </span>
+
+          </div>
+
+          <b>${esc(item.title || "Untitled")}</b>
+
+          <p class="mt-1 whitespace-pre-line text-sm text-slate-500">
+            ${esc((item.body || "").slice(0, 220))}
+          </p>
+
+        </div>
+
+        <div class="flex shrink-0 gap-2">
+
+          <button
+            class="rounded-lg bg-blue-50 px-3 py-2 text-blue-700"
+            data-edit="${esc(item.id)}">
+            Edit
+          </button>
+
+          <button
+            class="rounded-lg bg-rose-50 px-3 py-2 text-rose-700"
+            data-delete="${esc(item.id)}">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  `).join("") || `
+    <p class="text-slate-500">No content blocks found.</p>
+  `;
+
+
+  document.querySelectorAll("[data-edit]").forEach(button => {
+
+    button.onclick = () => editSection(button.dataset.edit);
+
+  });
+
+
+  document.querySelectorAll("[data-delete]").forEach(button => {
+
+    button.onclick = () => deleteSection(button.dataset.delete);
+
+  });
+
+}
+
+
+/* FILTER */
+
+$("contentFilter").onchange = renderSections;
+
+
+/* CLEAR FORM */
+
+function clearContent() {
+
+  $("contentForm").reset();
+
+  $("contentId").value = "";
+  $("cOrder").value = 10;
+  $("cPublished").checked = true;
+
+  $("contentFormTitle").textContent = "Create Content Block";
+  $("contentMsg").textContent = "";
+
+}
+
+$("clearContent").onclick = clearContent;
+
+
+/* EDIT CONTENT */
+
+function editSection(id) {
+
+  const item = sections.find(value => value.id === id);
+
+  if (!item) return;
+
+  $("contentId").value = id;
+
+  $("cPage").value = item.page || "home";
+  $("cTitle").value = item.title || "";
+  $("cBody").value = item.body || "";
+  $("cImage").value = item.image || "";
+  $("cAlt").value = item.alt || "";
+  $("cOrder").value = item.order ?? 10;
+  $("cPublished").checked = !!item.published;
+
+  $("contentFormTitle").textContent = "Edit Content Block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+/* SAVE CONTENT */
+
+$("contentForm").onsubmit = async event => {
+
+  event.preventDefault();
+
+  const id = $("contentId").value;
+
+  const data = {
+
+    page: $("cPage").value,
+
+    title: $("cTitle").value.trim(),
+
+    body: $("cBody").value.trim(),
+
+    image: $("cImage").value.trim(),
+
+    alt: $("cAlt").value.trim(),
+
+    order: Number($("cOrder").value) || 0,
+
+    published: $("cPublished").checked,
+
+    updatedAt: serverTimestamp()
+
+  };
+
+  if (!data.title || !data.body) {
+
+    $("contentMsg").textContent = "Title and body are required.";
+
+    return;
+
+  }
+
+  try {
+
+    if (id) {
+
+      await updateDoc(
+        doc(db, "siteSections", id),
+        data
+      );
+
+    } else {
+
+      await addDoc(
+        collection(db, "siteSections"),
+        {
+          ...data,
+          createdAt: serverTimestamp()
+        }
+      );
+
+    }
+
+    $("contentMsg").textContent = "Saved successfully.";
+
+    clearContent();
+
+  } catch (error) {
+
+    $("contentMsg").textContent =
+      "Save failed: " + error.message;
+
+  }
+
+};
+
+
+/* DELETE CONTENT */
+
+async function deleteSection(id) {
+
+  if (!confirm("Permanently delete this content block?")) {
+    return;
+  }
+
+  try {
+
+    await deleteDoc(doc(db, "siteSections", id));
+
+  } catch (error) {
+
+    alert("Delete failed: " + error.message);
+
+  }
+
+}
+
+
+/* ADMISSION ENQUIRIES */
+
+async function loadAdmissions() {
+
+  $("admissionRows").innerHTML = `
+    <tr>
+      <td colspan="5" class="p-4">Loading...</td>
+    </tr>
+  `;
+
+  $("admissionMsg").textContent = "";
+
+  try {
+
+    const snapshot = await getDocs(
+      query(
+        collection(db, "admissions"),
+        orderBy("createdAt", "desc")
+      )
+    );
+
+    $("statAdmissions").textContent = snapshot.size;
+
+    $("admissionRows").innerHTML = snapshot.docs.map(document => {
+
+      const item = document.data();
+
+      const date =
+        item.createdAt?.toDate?.().toLocaleString?.() || "—";
+
+      return `
+
+        <tr class="border-t">
+
+          <td class="p-3">
+
+            <b>${esc(
+              item.parentName ||
+              item.name ||
+              item.studentName ||
+              "—"
+            )}</b>
+
+            <div class="text-xs text-slate-500">
+              ${esc(item.email || "")}
+            </div>
+
+          </td>
+
+          <td class="p-3">
+            ${esc(item.classApplying || item.class || "—")}
+          </td>
+
+          <td class="p-3">
+            ${esc(item.phone || item.mobile || item.mobileNumber || "—")}
+          </td>
+
+          <td class="p-3">
+            ${esc(date)}
+          </td>
+
+          <td class="p-3">
+
+            <button
+              class="rounded-lg bg-rose-50 px-3 py-2 text-rose-700"
+              data-admdel="${esc(document.id)}">
+              Delete
+            </button>
+
+          </td>
+
+        </tr>
+
+      `;
+
+    }).join("") || `
+
+      <tr>
+        <td colspan="5" class="p-4 text-slate-500">
+          No enquiries found.
+        </td>
+      </tr>
+
+    `;
+
+
+    document.querySelectorAll("[data-admdel]").forEach(button => {
+
+      button.onclick = async () => {
+
+        if (!confirm("Delete this enquiry?")) return;
+
+        try {
+
+          await deleteDoc(
+            doc(db, "admissions", button.dataset.admdel)
+          );
+
+          loadAdmissions();
+
+        } catch (error) {
+
+          $("admissionMsg").textContent = error.message;
+
+        }
+
+      };
+
+    });
+
+  } catch (error) {
+
+    $("admissionRows").innerHTML = `
+
+      <tr>
+        <td colspan="5" class="p-4 text-rose-600">
+          Unable to load enquiries: ${esc(error.message)}.
+          Check Firestore rules and collection permissions.
+        </td>
+      </tr>
+
+    `;
+
+  }
+
+}
+
+$("refreshAdmissions").onclick = loadAdmissions;
+
+
+/* SEO SETTINGS */
+
+async function loadSeo() {
+
+  const snapshot = await getDoc(
+    doc(db, "siteSettings", "seo")
+  );
+
+  if (!snapshot.exists()) {
+    $("seoMsg").textContent =
+      "No SEO document exists yet. You can enter settings and select Save SEO Settings to create it.";
+    $("seoMsg").className = "mt-3 text-sm text-amber-700";
+    return;
+  }
+
+  const item = snapshot.data();
+
+  $("seoTitle").value =
+    item.title || $("seoTitle").value;
+
+  $("seoUrl").value =
+    item.url || $("seoUrl").value;
+
+  $("seoDescription").value =
+    item.description || $("seoDescription").value;
+
+  $("seoKeywords").value =
+    item.keywords || $("seoKeywords").value;
+
+}
+
+
+/* SAVE SEO */
+
+$("saveSeo").onclick = async () => {
+
+  try {
+
+    const url = $("seoUrl").value.trim();
+
+    if (url && !/^https?:\/\//i.test(url)) {
+      throw new Error("Enter a valid website URL.");
+    }
+
+    await setDoc(
+      doc(db, "siteSettings", "seo"),
+
+      {
+
+        title: $("seoTitle").value.trim(),
+
+        url,
+
+        description: $("seoDescription").value.trim(),
+
+        keywords: $("seoKeywords").value.trim(),
+
+        updatedAt: serverTimestamp()
+
+      },
+
+      { merge: true }
+
+    );
+
+    $("seoMsg").textContent =
+      "SEO settings saved successfully. Connect these settings to your public page metadata to make them live.";
+    $("seoMsg").className = "mt-3 text-sm text-emerald-700";
+
+  } catch (error) {
+
+    $("seoMsg").textContent =
+      "Could not save SEO settings. Check Firestore Rules for siteSettings. Details: " + error.message;
+    $("seoMsg").className = "mt-3 text-sm text-rose-600";
+
+  }
+
+};
+
+</script>
+
+</body>
+</html>
